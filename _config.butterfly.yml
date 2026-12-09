@@ -73,16 +73,16 @@ avatar:
 disable_top_img: false
 
 # If the banner of page not setting, it will show the default_top_img
-default_top_img: /img/top.webp
+default_top_img: /img/top.jpg
 
 # The banner image of index page
-index_img: /img/index.webp
+index_img: /img/index.jpg
 
 # The banner image of archive page
-archive_img: /img/archive.webp
+archive_img: /img/archive.jpg
 
 # Note: tag page, not tags page
-tag_img: /img/tag.webp
+tag_img: /img/tag.jpg
 
 # The banner image of tag page, you can set the banner image for each tag
 # Format:
