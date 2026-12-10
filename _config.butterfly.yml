@@ -275,8 +275,8 @@ footer:
     since: 2020
   # Copyright of theme and framework
   copyright:
-    enable: true
-    version: true
+    enable: false
+    version: false
   custom_text: Hi, welcome to my blog！
 
 # --------------------------------------
