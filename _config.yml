@@ -106,3 +106,8 @@ deploy:
   #repo: https://github.com/iwnjbbwy/hexo.git
   repo: git@github.com:iwnjbbwy/hexo.git
   branch: main
+  
+search:
+  path: search.xml
+  field: post
+  content: true
