@@ -98,12 +98,12 @@ category_img:
 category_per_img:
 
 # The background image of footer
-footer_img: true
+footer_img: transparent
 
 # Website Background
 # Can set it to color, image URL or an array containing colors and/or image URLs
 # If an array is provided, a random background will be selected from the array on each load
-background:
+background: /img/top.jpg
 
 cover:
   # Disable the cover or not
@@ -818,7 +818,7 @@ text_align_justify: false
 # Add a mask to the header and footer
 mask:
   header: true
-  footer: true
+  footer: false
 
 # Loading Animation
 preloader:
