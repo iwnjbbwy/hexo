@@ -26,11 +26,11 @@ menu:
   时间轴: /archives/ || fas fa-archive
   标签: /tags/ || fas fa-tags
   分类: /categories/ || fas fa-folder-open
-  娱乐||fas fa-coffee:
+  #娱乐||fas fa-coffee:
    ## - Music || /music/ || fas fa-music
-    图库: /photo/ || fas fa-images
-    书籍: /books/ || fas fa-book
-    电影: /movies/ || fas fa-film
+  #  图库: /photo/ || fas fa-images
+  #  书籍: /books/ || fas fa-book
+  #  电影: /movies/ || fas fa-film
   # 友链: /link/ || fas fa-link
   # 关于: /about/ || fas fa-heartbeat
 # --------------------------------------
@@ -76,7 +76,7 @@ disable_top_img: false
 default_top_img:
 
 # The banner image of index page
-index_img:
+index_img: /img/index.jpg
 
 # The banner image of archive page
 archive_img:
@@ -98,7 +98,7 @@ category_img:
 category_per_img:
 
 # The background image of footer
-footer_img: false
+footer_img: transparent
 
 # Website Background
 # Can set it to color, image URL or an array containing colors and/or image URLs
@@ -159,7 +159,7 @@ index_top_img_height:
 
 # The subtitle on homepage
 subtitle:
-  enable: true
+  enable: false
   # Typewriter Effect
   effect: true
   # Customize typed.js
@@ -174,11 +174,7 @@ subtitle:
   # 3 - jinrishici.com
   source: false
   # If you close the typewriter effect, the subtitle will only show the first line of sub
-  sub:
-    - 我来见你了，真是不容易啊，你在好远的地方！
-    - To the world you may be one person，but to one person you may be the world.
-    - 好像我吃了你的女孩似的...去那里找夏弥吧，我把她的一切都留在那里了。
-    - 他是那个“i”，小写的我，很小的我，没有love，也没有you。
+
 # Article layout on the homepage
 # 1: Cover on the left, info on the right
 # 2: Cover on the right, info on the left
@@ -822,7 +818,7 @@ mask:
 
 # Loading Animation
 preloader:
-  enable: false
+  enable: true
   # source
   # 1. fullpage-loading
   # 2. pace (progress bar)
@@ -1083,8 +1079,12 @@ css_prefix: true
 inject:
   head:
     # - <link rel="stylesheet" href="/xxx.css">
+    - <link rel="stylesheet" href="/css/link-start.css">
+    # 可选：引入未来感数字字体（纯离线环境可删去此行）
+    - <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap">
   bottom:
     # - <script src="xxxx"></script>
+    - <script src="/js/link-start.js"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
