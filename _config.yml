@@ -3,7 +3,7 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 姜山如此多娇
+title: 姜来实验室
 subtitle: ''
 description: 开开心心，不动脑筋；白白胖胖，充满希望！
 keywords:
@@ -110,3 +110,4 @@ search:
   path: search.xml
   field: post
   content: true
+  format: html

@@ -121,7 +121,7 @@ error_img:
 
 # A simple 404 page
 error_404:
-  enable: false
+  enable: true
   subtitle: 'Page Not Found'
   background: /img/error-page.png
 
@@ -275,9 +275,9 @@ footer:
     since: 2020
   # Copyright of theme and framework
   copyright:
-    enable: true
-    version: true
-  custom_text:
+    enable: false
+    version: false
+  custom_text: Hi, welcome to my blog！
 
 # --------------------------------------
 # Aside Settings
