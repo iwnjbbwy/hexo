@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Hexo Butterfly — Cyberpunk Mecha Rightside Buttons & Footer Runtime HUD
+   ========================================================================== */
+
+:root {
+  --jl-ui-cyan: #00dcff;
+  --jl-ui-cyan-rgb: 0, 220, 255;
+  --jl-ui-crimson: #ff2a6d;
+  --jl-ui-bg: rgba(7, 14, 26, 0.88);
+  --jl-ui-text: #eaf6ff;
+}
+
+/* --------------------------------------------------------------------------
+   1. Butterfly Rightside Floating Buttons (#rightside) — Cyberpunk Mecha
+   -------------------------------------------------------------------------- */
+#rightside {
+  filter: drop-shadow(0 0 10px rgba(var(--jl-ui-cyan-rgb), 0.18));
+}
+
+#rightside > div > button,
+#rightside > div > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 7px;
+  padding: 0;
+  border: none !important;
+  border-radius: 0 !important;
+  /* Outer armor border rendered via clipped gradient shell + ::before inner core */
+  background: linear-gradient(
+    135deg,
+    rgba(var(--jl-ui-cyan-rgb), 0.78) 0%,
+    rgba(var(--jl-ui-cyan-rgb), 0.24) 50%,
+    rgba(var(--jl-ui-cyan-rgb), 0.68) 100%
+  ) !important;
+  color: var(--jl-ui-text) !important;
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.22s ease,
+    color 0.22s ease !important;
+}
+
+/* Inner dark mecha plate */
+#rightside > div > button::before,
+#rightside > div > a::before {
+  content: "";
+  position: absolute;
+  inset: 1.2px;
+  background: var(--jl-ui-bg);
+  clip-path: polygon(
+    7px 0,
+    100% 0,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    0 100%,
+    0 7px
+  );
+  transition: background 0.22s ease;
+  z-index: 0;
+}
+
+/* Micro energy notch on top-right corner */
+#rightside > div > button::after,
+#rightside > div > a::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 4px;
+  height: 4px;
+  background: rgba(var(--jl-ui-cyan-rgb), 0.85);
+  box-shadow: 0 0 6px rgba(var(--jl-ui-cyan-rgb), 0.9);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  z-index: 1;
+}
+
+#rightside > div > button > *,
+#rightside > div > a > * {
+  position: relative;
+  z-index: 2;
+}
+
+#rightside > div > button:hover,
+#rightside > div > a:hover {
+  transform: translateX(-3px);
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    rgba(var(--jl-ui-cyan-rgb), 0.92) 55%,
+    rgba(255, 42, 109, 0.72) 100%
+  ) !important;
+  color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(var(--jl-ui-cyan-rgb), 0.85);
+}
+
+#rightside > div > button:hover::before,
+#rightside > div > a:hover::before {
+  background: rgba(10, 24, 42, 0.94);
+}
+
+#rightside > div > button:hover::after,
+#rightside > div > a:hover::after {
+  background: var(--jl-ui-crimson);
+  box-shadow: 0 0 8px rgba(255, 42, 109, 0.95);
+}
+
+#rightside > div > button:active,
+#rightside > div > a:active {
+  transform: translateX(-1px) scale(0.96);
+}
+
+/* Scroll percentage readout inside #go-up */
+#rightside #go-up .scroll-percent {
+  font-family: "Orbitron", "Rajdhani", "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--jl-ui-cyan);
+  text-shadow: 0 0 8px rgba(var(--jl-ui-cyan-rgb), 0.65);
+}
+
+@media (max-width: 768px) {
+  #rightside > div > button,
+  #rightside > div > a {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 6px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Footer Site Runtime HUD (#footer-wrap .jl-footer-runtime)
+   -------------------------------------------------------------------------- */
+.jl-footer-runtime {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 8px 12px;
+  width: fit-content;
+  max-width: 94%;
+  margin: 8px auto 0;
+  padding: 6px 16px;
+  text-align: center;
+  font-family: "Orbitron", "Rajdhani", "JetBrains Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--jl-ui-text);
+  background: rgba(7, 14, 26, 0.84);
+  border: 1px solid rgba(var(--jl-ui-cyan-rgb), 0.34);
+  box-shadow:
+    0 0 20px rgba(var(--jl-ui-cyan-rgb), 0.12),
+    inset 0 0 14px rgba(var(--jl-ui-cyan-rgb), 0.06);
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+.jl-footer-runtime::before,
+.jl-footer-runtime::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-style: solid;
+  border-color: var(--jl-ui-cyan);
+  pointer-events: none;
+}
+
+.jl-footer-runtime::before {
+  top: 2px;
+  left: 2px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.jl-footer-runtime::after {
+  bottom: 2px;
+  right: 2px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.jl-runtime-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: rgba(196, 232, 250, 0.82);
+  text-transform: uppercase;
+}
+
+.jl-runtime-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--jl-ui-cyan);
+  box-shadow: 0 0 8px rgba(var(--jl-ui-cyan-rgb), 0.95);
+  animation: jl-runtime-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes jl-runtime-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.jl-runtime-sep {
+  width: 1px;
+  height: 14px;
+  background: linear-gradient(180deg, transparent, rgba(var(--jl-ui-cyan-rgb), 0.75), transparent);
+}
+
+.jl-runtime-clock {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.jl-runtime-segment {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.jl-runtime-num {
+  font-family: "Orbitron", "Rajdhani", "JetBrains Mono", Consolas, monospace;
+  font-size: clamp(13px, 1.8vw, 15px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--jl-ui-cyan);
+  text-shadow:
+    0 0 10px rgba(var(--jl-ui-cyan-rgb), 0.65),
+    -1px 0 rgba(var(--jl-ui-cyan-rgb), 0.38),
+    1px 0 rgba(255, 42, 109, 0.34);
+  transform: skewX(-6deg);
+  display: inline-block;
+}
+
+.jl-runtime-unit {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(196, 224, 240, 0.68);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 560px) {
+  .jl-footer-runtime {
+    padding: 8px 14px;
+    gap: 6px 10px;
+  }
+
+  .jl-runtime-sep {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jl-runtime-dot {
+    animation: none !important;
+  }
+}
