@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Hexo Butterfly Top Page — "姜来实验室" Cyberpunk Mecha Title
+   ========================================================================== */
+
+:root {
+  --jl-cyan: #00dcff;
+  --jl-cyan-rgb: 0, 220, 255;
+  --jl-crimson: #ff2a6d;
+  --jl-white: #eef8ff;
+  --jl-steel: #9ec5dc;
+}
+
+/* Center Butterfly homepage #site-info & #site-title */
+#page-header.full_page #site-info {
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 0 clamp(14px, 4vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#page-header.full_page #site-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: min(94vw, 960px);
+  margin: 0 auto;
+  padding: clamp(14px, 2.4vw, 24px) clamp(20px, 4vw, 44px);
+  line-height: 1.15;
+  font-family: "Orbitron", "Rajdhani", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+  color: var(--jl-white);
+  text-align: center;
+  /* Fallback styling before JS splits "姜来" and "实验室" */
+  font-size: clamp(2rem, 5.4vw, 4.2rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 22px rgba(var(--jl-cyan-rgb), 0.45);
+}
+
+/* Mecha Armor Outer Frame */
+.jl-mecha-title {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.8vw, 22px);
+  padding: clamp(12px, 2vw, 20px) clamp(18px, 3.4vw, 38px);
+  background: linear-gradient(
+    135deg,
+    rgba(7, 15, 28, 0.72) 0%,
+    rgba(10, 22, 38, 0.52) 50%,
+    rgba(6, 12, 22, 0.74) 100%
+  );
+  border: 1px solid rgba(var(--jl-cyan-rgb), 0.34);
+  box-shadow:
+    0 0 34px rgba(var(--jl-cyan-rgb), 0.14),
+    inset 0 0 24px rgba(var(--jl-cyan-rgb), 0.07);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  clip-path: polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 calc(100% - 16px),
+    0 16px
+  );
+}
+
+/* Override outer #site-title padding when enhanced wrapper is mounted */
+#page-header.full_page #site-title.jl-enhanced {
+  padding: 0;
+  font-size: initial;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+/* Top & Bottom Mecha Armor Trim Bars */
+.jl-mecha-title::before,
+.jl-mecha-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--jl-cyan-rgb), 0.85) 22%,
+    #ffffff 50%,
+    rgba(var(--jl-cyan-rgb), 0.85) 78%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(var(--jl-cyan-rgb), 0.7);
+  pointer-events: none;
+}
+
+.jl-mecha-title::before {
+  top: 0;
+}
+
+.jl-mecha-title::after {
+  bottom: 0;
+}
+
+/* Corner Armor Brackets */
+.jl-armor-corner {
+  position: absolute;
+  width: clamp(12px, 1.6vw, 18px);
+  height: clamp(12px, 1.6vw, 18px);
+  border-style: solid;
+  border-color: var(--jl-cyan);
+  pointer-events: none;
+}
+
+.jl-armor-corner--tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
+.jl-armor-corner--tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
+.jl-armor-corner--bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
+.jl-armor-corner--br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
+
+/* Primary Highlighted Brand: "姜来" */
+.jl-brand-main {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(2.5rem, 6.4vw, 4.9rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.14em;
+  padding: 0 0.06em;
+  transform: skewX(-6deg);
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #dcf4ff 48%,
+    #6cdfff 82%,
+    #b6ecff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(var(--jl-cyan-rgb), 0.55));
+}
+
+/* Subtle Cyberpunk Chromatic Edge on "姜来" */
+.jl-brand-main::before,
+.jl-brand-main::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  padding: 0 0.06em;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.jl-brand-main::before {
+  color: rgba(var(--jl-cyan-rgb), 0.65);
+  transform: translate(-2px, -1px);
+  animation: jl-cyber-glitch-a 5.5s infinite linear alternate-reverse;
+}
+
+.jl-brand-main::after {
+  color: rgba(255, 42, 109, 0.48);
+  transform: translate(2px, 1px);
+  animation: jl-cyber-glitch-b 4.8s infinite linear alternate;
+}
+
+@keyframes jl-cyber-glitch-a {
+  0%, 88%, 100% { transform: translate(-1.5px, 0); opacity: 0.55; }
+  90% { transform: translate(-4px, -1px); opacity: 0.85; }
+  92% { transform: translate(-1px, 1px); opacity: 0.45; }
+  94% { transform: translate(-3px, 0); opacity: 0.75; }
+}
+
+@keyframes jl-cyber-glitch-b {
+  0%, 91%, 100% { transform: translate(1.5px, 0); opacity: 0.42; }
+  93% { transform: translate(4px, 1px); opacity: 0.78; }
+  95% { transform: translate(1px, -1px); opacity: 0.38; }
+}
+
+/* Mechanical Joint Divider Between "姜来" and "实验室" */
+.jl-mecha-joint {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: clamp(26px, 4vw, 44px);
+}
+
+.jl-mecha-joint span {
+  display: block;
+  width: 3px;
+  background: var(--jl-cyan);
+  box-shadow: 0 0 8px rgba(var(--jl-cyan-rgb), 0.8);
+}
+
+.jl-mecha-joint span:first-child {
+  height: 45%;
+  opacity: 0.9;
+}
+
+.jl-mecha-joint span:last-child {
+  height: 22%;
+  opacity: 0.45;
+}
+
+/* Secondary Armor Plate: "实验室" */
+.jl-brand-sub {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6px, 1vw, 10px) clamp(14px, 2.2vw, 22px);
+  font-size: clamp(1.05rem, 2.3vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  padding-left: calc(clamp(14px, 2.2vw, 22px) + 0.34em);
+  color: #d7effc;
+  background: rgba(var(--jl-cyan-rgb), 0.09);
+  border: 1px solid rgba(var(--jl-cyan-rgb), 0.42);
+  text-shadow: 0 0 10px rgba(var(--jl-cyan-rgb), 0.42);
+  transform: skewX(-6deg);
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+  white-space: nowrap;
+}
+
+/* Adaptive Responsive Stacking on Narrow Mobile Screens */
+@media (max-width: 560px) {
+  .jl-mecha-title {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 22px;
+  }
+
+  .jl-mecha-joint {
+    flex-direction: row;
+    width: 68px;
+    height: 3px;
+  }
+
+  .jl-mecha-joint span:first-child {
+    width: 55%;
+    height: 2px;
+  }
+
+  .jl-mecha-joint span:last-child {
+    width: 24%;
+    height: 2px;
+  }
+
+  .jl-brand-main {
+    font-size: clamp(2.35rem, 11vw, 3.2rem);
+    letter-spacing: 0.16em;
+  }
+
+  .jl-brand-sub {
+    font-size: clamp(0.95rem, 4.2vw, 1.25rem);
+    letter-spacing: 0.36em;
+    padding-left: calc(14px + 0.36em);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .jl-brand-main::before,
+  .jl-brand-main::after {
+    animation: none !important;
+  }
+}
