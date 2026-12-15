@@ -818,7 +818,7 @@ mask:
 
 # Loading Animation
 preloader:
-  enable: true
+  enable: false
   # source
   # 1. fullpage-loading
   # 2. pace (progress bar)
@@ -1079,12 +1079,31 @@ css_prefix: true
 inject:
   head:
     # - <link rel="stylesheet" href="/xxx.css">
-    - <link rel="stylesheet" href="/css/link-start.css">
-    # 可选：引入未来感数字字体（纯离线环境可删去此行）
-    - <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap">
+    - <link rel="stylesheet" href="/css/linkstart-preloader.css">
+    # 可选自定义配置（放在 head 中以便防闪烁脚本同步读取 oncePerSession）
+    - >-
+      <script>
+      window.LINKSTART_CONFIG = {
+        connectingText: 'CONNECTING', // 加载阶段提示词（无任何版本号/冗余标签）
+        completeTitle: 'LINK START',  // 加载至 100% 后屏幕显示的文字
+        minDuration: 2200,            // 最短连接进度时长（ms）
+        maxWait: 5500,                // 最大等待时长（ms），超时自动进入主页
+        completeHold: 900,            // 显示 LINK START 停留时长（ms）
+        fadeDuration: 950,            // 渐变透明进入主页时长（ms）
+        corridorSpeed: 1.0,           // 背景线条空间慢速穿梭倍率
+        oncePerSession: false,        // 设为 true 则同一浏览器会话仅首次进入播放
+        allowSkip: true,              // 允许点击屏幕或按 ESC 跳过
+        accentColor: '#00dcff'        // 单一主色调（默认冷冽冰青色）
+      };
+      (function(){
+        if (window.LINKSTART_CONFIG.oncePerSession && sessionStorage.getItem('hexo_butterfly_linkstart_seen') === '1') return;
+        document.documentElement.classList.add('ls-lock');
+        setTimeout(function(){ document.documentElement.classList.remove('ls-lock'); }, 7500);
+      })();
+      </script>
   bottom:
     # - <script src="xxxx"></script>
-    - <script src="/js/link-start.js"></script>
+    - <script src="/js/linkstart-preloader.js"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work

@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Hexo Butterfly — Futuristic SAO Helmet Visor "LINK START" Preloader
+   Palette: Deep Obsidian + Cold Titanium White + Single Ice-Cyan Accent
+   ========================================================================== */
+
+:root {
+  --ls-bg: #04070c;
+  --ls-bg-core: #091321;
+  --ls-accent: #00dcff;
+  --ls-accent-rgb: 0, 220, 255;
+  --ls-white: #eaf6ff;
+  --ls-muted: rgba(195, 226, 245, 0.56);
+  --ls-fade-duration: 950ms;
+}
+
+/* Prevent flash of underlying page while preloader initializes */
+html.ls-lock {
+  background: var(--ls-bg);
+}
+
+html.ls-lock,
+html.ls-lock body {
+  overflow: hidden !important;
+}
+
+html.ls-lock body > *:not(#ls-preloader) {
+  opacity: 0 !important;
+}
+
+#ls-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, var(--ls-bg-core) 0%, var(--ls-bg) 64%, #020306 100%);
+  color: var(--ls-white);
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  user-select: none;
+  overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--ls-fade-duration) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--ls-fade-duration) cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+/* Smooth fade-to-transparent transition into the homepage */
+#ls-preloader.is-leaving {
+  opacity: 0;
+  transform: scale(1.035);
+  pointer-events: none;
+}
+
+#ls-preloader.is-hidden {
+  display: none !important;
+}
+
+/* Fullscreen Canvas: Slow Abstract Line Corridor */
+#ls-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Helmet Visor Optical Vignette & Faint Scanlines */
+.ls-visor-optics {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(
+      ellipse 84% 78% at 50% 50%,
+      transparent 48%,
+      rgba(2, 5, 10, 0.56) 84%,
+      rgba(1, 3, 6, 0.94) 100%
+    );
+}
+
+/* Outer Helmet Visor Geometric Silhouette (pure lines, no version/tag text) */
+.ls-visor-rim {
+  position: absolute;
+  inset: clamp(14px, 2.8vw, 34px);
+  pointer-events: none;
+  border: 1px solid rgba(var(--ls-accent-rgb), 0.14);
+  border-radius: clamp(18px, 3vw, 38px);
+  box-shadow: inset 0 0 48px rgba(var(--ls-accent-rgb), 0.04);
+  transition: border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+#ls-preloader.is-complete .ls-visor-rim {
+  border-color: rgba(var(--ls-accent-rgb), 0.34);
+  box-shadow: inset 0 0 64px rgba(var(--ls-accent-rgb), 0.09);
+}
+
+/* Subtle Top & Bottom Visor Bridge Arcs */
+.ls-visor-bridge-top,
+.ls-visor-bridge-bottom {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 44vw);
+  height: 10px;
+  border-left: 1px solid rgba(var(--ls-accent-rgb), 0.32);
+  border-right: 1px solid rgba(var(--ls-accent-rgb), 0.32);
+}
+
+.ls-visor-bridge-top {
+  top: -1px;
+  border-bottom: 1px solid rgba(var(--ls-accent-rgb), 0.32);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%);
+}
+
+.ls-visor-bridge-bottom {
+  bottom: -1px;
+  border-top: 1px solid rgba(var(--ls-accent-rgb), 0.32);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 100%, 0 100%);
+}
+
+/* Corner Visor Brackets */
+.ls-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-style: solid;
+  border-color: rgba(var(--ls-accent-rgb), 0.65);
+}
+
+.ls-corner--tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 10px; }
+.ls-corner--tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 10px; }
+.ls-corner--bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 10px; }
+.ls-corner--br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 10px; }
+
+/* Central Helmet Visor Display Screen */
+.ls-screen {
+  position: relative;
+  z-index: 2;
+  width: min(460px, 86vw);
+  min-height: 168px;
+  padding: clamp(26px, 4.5vw, 38px) clamp(24px, 4.5vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 11, 20, 0.68);
+  border: 1px solid rgba(var(--ls-accent-rgb), 0.26);
+  box-shadow:
+    0 0 42px rgba(var(--ls-accent-rgb), 0.08),
+    inset 0 0 28px rgba(var(--ls-accent-rgb), 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+  transition: border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+/* Gentle Vertical Sweep Light Across Visor Screen */
+.ls-screen::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 36px;
+  top: -36px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(var(--ls-accent-rgb), 0.065),
+    transparent
+  );
+  animation: ls-screen-scan 4.8s linear infinite;
+}
+
+@keyframes ls-screen-scan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(240px); }
+}
+
+#ls-preloader.is-complete .ls-screen {
+  border-color: rgba(var(--ls-accent-rgb), 0.72);
+  box-shadow:
+    0 0 56px rgba(var(--ls-accent-rgb), 0.22),
+    inset 0 0 36px rgba(var(--ls-accent-rgb), 0.12);
+}
+
+/* Phase 1: Connecting + Percentage Progress Bar */
+.ls-phase-loading {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#ls-preloader.is-complete .ls-phase-loading {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+.ls-connect-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ls-connect-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--ls-muted);
+  text-transform: uppercase;
+}
+
+.ls-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ls-accent);
+  box-shadow: 0 0 8px rgba(var(--ls-accent-rgb), 0.9);
+  animation: ls-dot-blink 1.5s ease-in-out infinite;
+}
+
+@keyframes ls-dot-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.ls-percent {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--ls-accent);
+  text-shadow: 0 0 12px rgba(var(--ls-accent-rgb), 0.55);
+}
+
+.ls-bar-track {
+  position: relative;
+  height: 7px;
+  width: 100%;
+  background: rgba(var(--ls-accent-rgb), 0.09);
+  border: 1px solid rgba(var(--ls-accent-rgb), 0.3);
+  overflow: hidden;
+}
+
+.ls-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--ls-accent-rgb), 0.45) 0%,
+    var(--ls-accent) 84%,
+    #ffffff 100%
+  );
+  box-shadow: 0 0 14px rgba(var(--ls-accent-rgb), 0.78);
+  transition: width 60ms linear;
+}
+
+/* Segmented Divisions on Track */
+.ls-bar-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 16px,
+    rgba(4, 7, 12, 0.72) 16px,
+    rgba(4, 7, 12, 0.72) 18px
+  );
+  pointer-events: none;
+}
+
+/* Phase 2: Revealed Upon 100% Completion — LINK START */
+.ls-phase-complete {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+#ls-preloader.is-complete .ls-phase-complete {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ls-link-start {
+  margin: 0;
+  font-size: clamp(26px, 4.8vw, 42px);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.85),
+    0 0 40px rgba(var(--ls-accent-rgb), 0.8);
+  white-space: nowrap;
+}
+
+.ls-link-line {
+  width: 0;
+  height: 1px;
+  margin-top: 14px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--ls-accent-rgb), 0.85),
+    #ffffff,
+    rgba(var(--ls-accent-rgb), 0.85),
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(var(--ls-accent-rgb), 0.7);
+  transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+#ls-preloader.is-complete .ls-link-line {
+  width: 68%;
+}
+
+@media (max-width: 600px) {
+  .ls-visor-bridge-top,
+  .ls-visor-bridge-bottom {
+    width: 56vw;
+  }
+
+  .ls-connect-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-screen::after,
+  .ls-pulse-dot {
+    animation: none !important;
+  }
+
+  #ls-preloader {
+    transition-duration: 350ms;
+  }
+}
