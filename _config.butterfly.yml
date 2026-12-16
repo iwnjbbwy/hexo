@@ -137,7 +137,7 @@ post_meta:
     label: true
   post:
     # Choose: left / center
-    position: left
+    position: center
     # Choose: created / updated / both
     date_type: both
     # Choose: date / relative
@@ -1082,6 +1082,7 @@ inject:
     - <link rel="stylesheet" href="/css/cyber-mecha-title.css">
     - <link rel="stylesheet" href="/css/cyber-mecha-ui.css">
     - <link rel="stylesheet" href="/css/modify.css">
+    - <link rel="stylesheet" href="/css/background-btm.css">
     # 可选：自定义加载动画、Top标题与底部建站时间
     - >-
       <script>
