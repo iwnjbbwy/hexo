@@ -76,7 +76,7 @@ disable_top_img: false
 default_top_img:
 
 # The banner image of index page
-index_img: /img/index.jpg
+index_img: 
 
 # The banner image of archive page
 archive_img:
@@ -203,9 +203,9 @@ toc:
   post: true
   page: false
   number: true
-  expand: false
+  expand: true
   # Only for post
-  style_simple: false
+  style_simple: true
   scroll_percent: true
 
 post_copyright:
@@ -268,7 +268,7 @@ footer:
   nav:
   owner:
     enable: true
-    since: 2020
+    since: 2021
   # Copyright of theme and framework
   copyright:
     enable: false
@@ -280,7 +280,7 @@ footer:
 # --------------------------------------
 
 aside:
-  enable: false
+  enable: true
   hide: true
   # Show the button to hide the aside in bottom right button
   button: true
@@ -437,13 +437,13 @@ copy:
     limit_count: 150
 
 wordcount:
-  enable: false
+  enable: true
   # Display the word count of the article in post meta
   post_wordcount: true
   # Display the time to read the article in post meta
   min2read: true
   # Display the total word count of the website in aside's webinfo
-  total_wordcount: true
+  total_wordcount: false
 
 # Busuanzi count for PV / UV in site
 busuanzi:
@@ -1081,6 +1081,7 @@ inject:
     - <link rel="stylesheet" href="/css/linkstart-preloader.css">
     - <link rel="stylesheet" href="/css/cyber-mecha-title.css">
     - <link rel="stylesheet" href="/css/cyber-mecha-ui.css">
+    - <link rel="stylesheet" href="/css/modify.css">
     # 可选：自定义加载动画、Top标题与底部建站时间
     - >-
       <script>
