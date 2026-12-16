@@ -3,7 +3,7 @@ title: MySQL完全备份与恢复
 date: 2021-1-12
 updated:
 description:
-cover: https://img.imgdb.cn/item/5ffd6c773ffa7d37b3f157d8.jpg
+cover: /img/yjx.jpg
 tag:
   - MySQL
 categories:

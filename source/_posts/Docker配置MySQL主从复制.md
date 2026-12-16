@@ -3,7 +3,7 @@ title: Docker配置MySQL主从复制
 date: 2020-12-11
 updated:
 description:
-cover: https://img.imgdb.cn/item/60028b753ffa7d37b3d4b92a.jpg
+cover: /img/swgh.jpg
 tag:
   - Docker 
   - MySQL

@@ -3,7 +3,7 @@ title: Prometheus介绍与安装
 date: 2021-1-28
 updated:
 description:
-cover: https://img.imgdb.cn/item/601267593ffa7d37b3b746d1.jpg
+cover: /img/dewddt.jpg
 tag:
   - Prometheus
 categories:

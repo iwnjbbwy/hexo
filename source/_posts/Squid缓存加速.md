@@ -3,7 +3,7 @@ title: Squid缓存加速
 date: 2020-12-28
 updated:
 description: 
-cover: https://pic.imgdb.cn/item/638af59516f2c2beb18251ca.jpg
+cover: /img/rsteh.jpg
 tag:
   - Squid
 categories:

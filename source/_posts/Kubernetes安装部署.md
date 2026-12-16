@@ -3,7 +3,7 @@ title: Kubernetes介绍与安装
 date: 2020-12-18
 updated:
 description:
-cover: https://pic.imgdb.cn/item/60a8c21a6ae4f77d3548c1b1.jpg
+cover: /img/alhglanhxb.jpg
 tag:
   - Kubernetes
 categories:
