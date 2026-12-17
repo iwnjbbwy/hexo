@@ -268,7 +268,7 @@ footer:
   nav:
   owner:
     enable: true
-    since: 2021
+    since: 2020
   # Copyright of theme and framework
   copyright:
     enable: false
@@ -847,7 +847,7 @@ beautify:
 font:
   global_font_size:
   code_font_size:
-  font_family:
+  font_family: MyCustomFont
   code_font_family:
 
 # Font settings for the site title and site subtitle
@@ -1103,7 +1103,7 @@ inject:
         subText: '实验室'             // 机甲副牌文字
       };
       window.CYBER_FOOTER_CONFIG = {
-        startDate: '2021-04-01T00:00:00+08:00', // 修改为你的博客建站日期时间
+        startDate: '2020-04-01T00:00:00+08:00', // 修改为你的博客建站日期时间
         label: '运行时间'
       };
       (function(){
