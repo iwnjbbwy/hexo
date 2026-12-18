@@ -1,6 +1,6 @@
 ﻿---
 title: Samba介绍与安装
-date:
+date: 2021-6-17
 updated:
 description:
 cover: /img/nwlfdqd.jpg
