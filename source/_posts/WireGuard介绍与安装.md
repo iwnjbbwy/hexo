@@ -105,10 +105,9 @@ qrencode -t ansiutf8 < client1.conf
 ```
 ### WireGuard报错
 连接服务端发现无法使用，没有流量转发。
-谷歌使用gVNIC 驱动的实例，查看硬件 GRO 特性是否处于开启状态。
+谷歌使用gVNIC 驱动的实例，查看硬件 GRO 特性是否处于开启状态,需要关闭。
 ```javascript
 ethtool -k <你的网卡名> | grep rx-gro-hw
-rx-gro-hw: on
 ```
 查看内核日志中的 gve 与 WireGuard 相关记录。
 ```javascript
