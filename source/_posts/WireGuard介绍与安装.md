@@ -57,7 +57,7 @@ done
     echo "PrivateKey = ${server_private}"
     echo "Address = 10.8.0.1/24"
     echo "ListenPort = ${IPort}"
-	echo "MTU = 1380"
+    echo "MTU = 1380"
     echo "PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ${ens} -j MASQUERADE"
     echo "PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ${ens} -j MASQUERADE"
     for i in $(seq 1 "$NUM"); do
