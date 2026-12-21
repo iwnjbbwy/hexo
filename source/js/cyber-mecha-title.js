@@ -13,33 +13,39 @@
       .replace(/"/g, "&quot;");
   }
 
-  /* Custom 3D Ice-Cyan Titanium Mecha SVG with Deep Side Extrusion for "姜来" */
+  /* Custom 3D Ice-Cyan Titanium Mecha SVG with Prominent Static Side Extrusion for "姜来" */
   function buildJiangLaiMechaSvg() {
-    // 16-layer metallic 3D side-wall extrusion stepping right & slightly up for strong 3/4 side depth
+    // 20-layer thick metallic 3D side-wall extrusion stepping right (+28px) & up (-8px)
     var slices = [
-      { dx: 20.8, dy: -4.8, fill: "#0a1622" },
-      { dx: 19.5, dy: -4.5, fill: "#13293d" },
-      { dx: 18.2, dy: -4.2, fill: "#1d3d57" },
-      { dx: 16.9, dy: -3.9, fill: "#2c5a7a" },
-      { dx: 15.6, dy: -3.6, fill: "#407ea3" },
-      { dx: 14.3, dy: -3.3, fill: "#5ca6cc" },
-      { dx: 13.0, dy: -3.0, fill: "#8ad4f0" },
-      { dx: 11.7, dy: -2.7, fill: "#bfefff" },
-      { dx: 10.4, dy: -2.4, fill: "#87d0eb" },
-      { dx: 9.1,  dy: -2.1, fill: "#579ec0" },
-      { dx: 7.8,  dy: -1.8, fill: "#3c7696" },
-      { dx: 6.5,  dy: -1.5, fill: "#2a5670" },
-      { dx: 5.2,  dy: -1.2, fill: "#1e3f54" },
-      { dx: 3.9,  dy: -0.9, fill: "#162e40" },
-      { dx: 2.6,  dy: -0.6, fill: "#102230" },
-      { dx: 1.3,  dy: -0.3, fill: "#0b1824" }
+      { dx: 28.0, dy: -8.0, fill: "#12283a", stroke: "#5da9cc" },
+      { dx: 26.6, dy: -7.6, fill: "#1b3a52" },
+      { dx: 25.2, dy: -7.2, fill: "#285575" },
+      { dx: 23.8, dy: -6.8, fill: "#3a769c" },
+      { dx: 22.4, dy: -6.4, fill: "#539bc2" },
+      { dx: 21.0, dy: -6.0, fill: "#75c1e3" },
+      { dx: 19.6, dy: -5.6, fill: "#a4e2fa" },
+      { dx: 18.2, dy: -5.2, fill: "#d2f5ff" },
+      { dx: 16.8, dy: -4.8, fill: "#b5ebfc" },
+      { dx: 15.4, dy: -4.4, fill: "#8bd4f0" },
+      { dx: 14.0, dy: -4.0, fill: "#65b3d6" },
+      { dx: 12.6, dy: -3.6, fill: "#4990b5" },
+      { dx: 11.2, dy: -3.2, fill: "#367294" },
+      { dx: 9.8,  dy: -2.8, fill: "#295a78" },
+      { dx: 8.4,  dy: -2.4, fill: "#204861" },
+      { dx: 7.0,  dy: -2.0, fill: "#18394f" },
+      { dx: 5.6,  dy: -1.6, fill: "#132d40" },
+      { dx: 4.2,  dy: -1.2, fill: "#0f2433" },
+      { dx: 2.8,  dy: -0.8, fill: "#0c1c29" },
+      { dx: 1.4,  dy: -0.4, fill: "#091520" }
     ];
 
     var extrudeMarkup = "";
     for (var i = 0; i < slices.length; i++) {
       var s = slices[i];
       extrudeMarkup +=
-        '<use href="#jl-3d-glyphs" transform="translate(' + s.dx + ' ' + s.dy + ')" fill="' + s.fill + '" />';
+        '<use href="#jl-3d-glyphs" transform="translate(' + s.dx + ' ' + s.dy + ')" fill="' + s.fill + '"' +
+        (s.stroke ? ' stroke="' + s.stroke + '" stroke-width="0.9"' : '') +
+        ' />';
     }
 
     // Stacked horizontal LED bars along the central spine of "来"
@@ -52,7 +58,7 @@
     }
 
     return (
-      '<svg class="jl-mecha-svg" viewBox="0 0 460 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="姜来">' +
+      '<svg class="jl-mecha-svg" viewBox="0 0 474 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="姜来">' +
         '<defs>' +
           '<!-- Cool Ice-Cyan Brushed Titanium Front Armor Gradient -->' +
           '<linearGradient id="jl-gunmetal-face" x1="12%" y1="0%" x2="88%" y2="100%">' +

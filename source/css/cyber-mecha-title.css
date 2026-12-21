@@ -117,24 +117,9 @@
   width: 100%;
   height: auto;
   overflow: visible;
-  transform: rotateY(-19deg) rotateX(6deg);
+  /* Static 3D side-angle perspective (恒定不变动，突出 3D 侧边厚度) */
+  transform: rotateY(-22deg) rotateX(7deg);
   transform-origin: 48% 54%;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.jl-mecha-title:hover .jl-mecha-svg {
-  transform: rotateY(-11deg) rotateX(3deg) scale(1.015);
-}
-
-/* Subtle breathing glow on embedded Ice-Cyan LED bars */
-.jl-led-bars {
-  animation: jl-led-breathe 3.6s ease-in-out infinite;
-}
-
-@keyframes jl-led-breathe {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.85; }
 }
 
 /* Fallback 3D Typography (if user sets a custom mainText other than "姜来") */
@@ -230,10 +215,13 @@
     calc(100% - 8px) 100%,
     0 100%
   );
-  transform: perspective(600px) rotateY(-12deg) rotateX(4deg);
+  transform: perspective(600px) rotateY(-16deg) rotateX(5deg);
   filter:
-    drop-shadow(4px -2px 0 #2b6585)
-    drop-shadow(0 8px 16px rgba(0, 0, 0, 0.68));
+    drop-shadow(1.5px -0.6px 0 #8bd6f0)
+    drop-shadow(3px -1.2px 0 #539ec2)
+    drop-shadow(4.5px -1.8px 0 #2d6a8a)
+    drop-shadow(6px -2.4px 0 #15394f)
+    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
   white-space: nowrap;
 }
 
@@ -264,7 +252,7 @@
   }
 
   .jl-mecha-svg {
-    transform: rotateY(-14deg) rotateX(5deg);
+    transform: rotateY(-16deg) rotateX(6deg);
   }
 
   .jl-mecha-joint {
@@ -282,12 +270,6 @@
     font-size: clamp(0.95rem, 4vw, 1.25rem);
     letter-spacing: 0.34em;
     padding-left: calc(15px + 0.34em);
-    transform: perspective(500px) rotateY(-8deg) rotateX(3deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .jl-led-bars {
-    animation: none !important;
+    transform: perspective(500px) rotateY(-12deg) rotateX(4deg);
   }
 }
