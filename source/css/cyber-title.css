@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Hexo Butterfly 首页标题配置 - 姜来实验室（原图 1:1 透明 PNG 雕塑直出）
+   放置路径：<Hexo根目录>/source/css/cyber-title.css
+   配套资源：<Hexo根目录>/source/img/cyber-title.png
+             <Hexo根目录>/source/js/cyber-title.js
+   ========================================================================== */
+
+:root {
+  /* 标题主宽（0.8 倍精巧比例，支持桌面端与移动端自适应，原图 1024 x 406） */
+  --jll-title-width: clamp(240px, 61vw, 752px);
+
+  /* 原图已内置恒定 3D 微侧透视；如需在此基础上叠加微调角度可修改以下变量 */
+  --jll-perspective: 1200px;
+  --jll-rot-y: 0deg;
+  --jll-rot-x: 0deg;
+
+  /* 背后冷暖环境氛围光与立体接触投影强度（0 ~ 1.5） */
+  --jll-glow-intensity: 1;
+  --jll-shadow-opacity: 0.65;
+}
+
+/* 1. 首页封面柔和冷暖氛围底光（左冷冰青 / 右暖琥珀金，克制通透，不遮盖原图细节） */
+#page-header.full_page::before {
+  background:
+    radial-gradient(ellipse 54% 64% at 24% 48%, rgba(42, 212, 255, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 54% 64% at 76% 52%, rgba(255, 160, 72, 0.16) 0%, transparent 60%),
+    rgba(6, 10, 18, 0.44) !important;
+}
+
+/* 1.5 强制覆盖 Butterfly 默认 #site-info (top: 43%)，确保标题图片在首页首屏严格水平+垂直居中 */
+#page-header.full_page #site-info {
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 5;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 16px !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: visible;
+}
+
+/* 2. 宿主标题容器重置（严格限定首页 #page-header.full_page #site-title，不影响文章页标题） */
+#page-header.full_page #site-title.jll-cyber-title {
+  position: relative;
+  width: 100%;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  font-size: 1rem;
+  line-height: 1;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  overflow: visible;
+  user-select: none;
+  text-shadow: none !important;
+}
+
+/* 首页副标题贴合居中排布 */
+#page-header.full_page #site-subtitle {
+  width: 100%;
+  text-align: center;
+  margin: -14px auto 0;
+}
+
+/* 保留 SEO 与读屏器无障碍文本（确保搜索引擎正常抓取 <h1>姜来实验室</h1>） */
+.jll-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* 3. 标题展示舞台（严格水平居中） */
+.jll-title-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  width: var(--jll-title-width);
+  max-width: 96vw;
+  aspect-ratio: 1024 / 406;
+  perspective: var(--jll-perspective);
+  overflow: visible;
+}
+
+/* 4. 背后左冷右暖环境辉光（严格位于透明 PNG 下层，仅衬托立体感，绝不覆盖原图） */
+.jll-ambient-glow {
+  position: absolute;
+  inset: 12% 4%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--jll-glow-intensity);
+  background:
+    radial-gradient(ellipse 46% 72% at 24% 52%, rgba(56, 224, 255, 0.26) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 58% at 80% 66%, rgba(255, 168, 76, 0.26) 0%, transparent 72%);
+  filter: blur(26px);
+  animation: jllAuraBreath 6s ease-in-out infinite;
+}
+
+/* 5. 原图 1:1 渲染载体 */
+.jll-title-frame {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--jll-rot-y)) rotateX(var(--jll-rot-x));
+  will-change: transform;
+}
+
+.jll-title-img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  /* 紧贴透明轮廓的真实立体接触影（不影响图片内部任何像素色彩） */
+  filter:
+    drop-shadow(-6px 10px 14px rgba(4, 12, 22, var(--jll-shadow-opacity)))
+    drop-shadow(0 2px 4px rgba(0, 0, 0, calc(var(--jll-shadow-opacity) * 0.65)));
+}
+
+/* 6. 图片未放置时的安全文字回退样式 */
+.jll-fallback-row {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  gap: clamp(10px, 1.2vw, 18px);
+  font-family:
+    'Alimama ShuHeiTi',
+    'YouSheBiaoTiHei',
+    'HarmonyOS Sans SC',
+    'Source Han Sans CN',
+    'Noto Sans SC',
+    'Microsoft YaHei',
+    sans-serif;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.jll-fallback-main {
+  font-size: clamp(3.2rem, 8.2vw, 6.4rem);
+  background: linear-gradient(92deg, #6ee4ff 0%, #c6d6e2 48%, #c2c8ce 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.jll-fallback-sub {
+  font-size: clamp(1.5rem, 3.8vw, 3rem);
+  background: linear-gradient(92deg, #c6bbb8 0%, #e4bc96 52%, #f4be7c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes jllAuraBreath {
+  0%, 100% {
+    opacity: calc(var(--jll-glow-intensity) * 0.78);
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: var(--jll-glow-intensity);
+    transform: scale(1.02);
+  }
+}
+
+/* ==========================================================================
+   平板与移动端自适应
+   ========================================================================== */
+@media screen and (max-width: 960px) {
+  .jll-title-stage {
+    width: min(var(--jll-title-width), 72vw);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .jll-title-stage {
+    width: 76vw;
+  }
+
+  #page-header.full_page #site-info {
+    padding: 0 6px !important;
+  }
+
+  #page-header.full_page #site-title.jll-cyber-title {
+    margin: 0 auto !important;
+  }
+
+  #page-header.full_page #site-subtitle {
+    margin-top: -6px;
+  }
+}
+
+/* 尊重用户系统减弱动态偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .jll-ambient-glow {
+    animation: none !important;
+  }
+}

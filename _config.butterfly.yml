@@ -1079,7 +1079,9 @@ css_prefix: true
 inject:
   head:
     - <link rel="stylesheet" href="/css/linkstart-preloader.css">
-    - <link rel="stylesheet" href="/css/cyber-mecha-title.css">
+#    - <link rel="stylesheet" href="/css/cyber-mecha-title.css">
+    - <link rel="preload" as="image" href="/img/cyber-title.png">
+    - <link rel="stylesheet" href="/css/cyber-title.css">
     - <link rel="stylesheet" href="/css/cyber-mecha-ui.css">
     - <link rel="stylesheet" href="/css/modify.css">
     - <link rel="stylesheet" href="/css/background-btm.css">
@@ -1115,7 +1117,8 @@ inject:
   bottom:
     # - <script src="xxxx"></script>
     - <script src="/js/linkstart-preloader.js"></script>
-    - <script src="/js/cyber-mecha-title.js"></script>
+#    - <script src="/js/cyber-mecha-title.js"></script>
+     - <script defer src="/js/cyber-title.js"></script>
     - <script src="/js/cyber-footer-runtime.js"></script>
 
 # CDN Settings
