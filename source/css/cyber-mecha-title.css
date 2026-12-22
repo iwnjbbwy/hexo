@@ -1,21 +1,25 @@
 /* ==========================================================================
-   Hexo Butterfly Top Page — "姜来实验室" Cyberpunk Mecha Title
+   Hexo Butterfly Top Page — Minimal Line Border + 3D Side-Angle Ice-Cyan "姜来实验室"
    ========================================================================== */
 
 :root {
-  --jl-cyan: #00dcff;
-  --jl-cyan-rgb: 0, 220, 255;
-  --jl-crimson: #ff2a6d;
-  --jl-white: #eef8ff;
-  --jl-steel: #9ec5dc;
+  --jl-led-core: #ebfcff;
+  --jl-led-edge: #00dcff;
+  --jl-led-rgb: 0, 220, 255;
+  --jl-steel: #dcf5ff;
 }
 
-/* Center Butterfly homepage #site-info & #site-title */
+/* Center Butterfly homepage #site-info & #site-title dead-center in top page */
 #page-header.full_page #site-info {
-  left: 0;
-  right: 0;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
   width: 100%;
-  padding: 0 clamp(14px, 4vw, 36px);
+  margin: 0 !important;
+  padding: 0 clamp(12px, 3.6vw, 32px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -29,54 +33,22 @@
   align-items: center;
   justify-content: center;
   width: fit-content;
-  max-width: min(94vw, 960px);
+  max-width: min(95vw, 980px);
   margin: 0 auto;
-  padding: clamp(14px, 2.4vw, 24px) clamp(20px, 4vw, 44px);
+  padding: clamp(10px, 2vw, 18px);
   line-height: 1.15;
-  font-family: "Orbitron", "Rajdhani", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif;
-  color: var(--jl-white);
+  font-family: "Orbitron", "Rajdhani", "HarmonyOS Sans SC", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--jl-steel);
   text-align: center;
-  /* Fallback styling before JS splits "姜来" and "实验室" */
   font-size: clamp(2rem, 5.4vw, 4.2rem);
   font-weight: 900;
   letter-spacing: 0.14em;
-  text-shadow: 0 0 22px rgba(var(--jl-cyan-rgb), 0.45);
+  text-shadow:
+    0 2px 0 #1f4c66,
+    0 4px 0 #0d2638,
+    0 10px 22px rgba(0, 0, 0, 0.78);
 }
 
-/* Mecha Armor Outer Frame */
-.jl-mecha-title {
-  position: relative;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(10px, 1.8vw, 22px);
-  padding: clamp(12px, 2vw, 20px) clamp(18px, 3.4vw, 38px);
-  background: linear-gradient(
-    135deg,
-    rgba(7, 15, 28, 0.72) 0%,
-    rgba(10, 22, 38, 0.52) 50%,
-    rgba(6, 12, 22, 0.74) 100%
-  );
-  border: 1px solid rgba(var(--jl-cyan-rgb), 0.34);
-  box-shadow:
-    0 0 34px rgba(var(--jl-cyan-rgb), 0.14),
-    inset 0 0 24px rgba(var(--jl-cyan-rgb), 0.07);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  clip-path: polygon(
-    16px 0,
-    calc(100% - 16px) 0,
-    100% 16px,
-    100% calc(100% - 16px),
-    calc(100% - 16px) 100%,
-    16px 100%,
-    0 calc(100% - 16px),
-    0 16px
-  );
-}
-
-/* Override outer #site-title padding when enhanced wrapper is mounted */
 #page-header.full_page #site-title.jl-enhanced {
   padding: 0;
   font-size: initial;
@@ -84,201 +56,220 @@
   text-shadow: none;
 }
 
-/* Top & Bottom Mecha Armor Trim Bars */
-.jl-mecha-title::before,
-.jl-mecha-title::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 58%;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(var(--jl-cyan-rgb), 0.85) 22%,
-    #ffffff 50%,
-    rgba(var(--jl-cyan-rgb), 0.85) 78%,
-    transparent 100%
-  );
-  box-shadow: 0 0 12px rgba(var(--jl-cyan-rgb), 0.7);
-  pointer-events: none;
-}
-
-.jl-mecha-title::before {
-  top: 0;
-}
-
-.jl-mecha-title::after {
-  bottom: 0;
-}
-
-/* Corner Armor Brackets */
-.jl-armor-corner {
-  position: absolute;
-  width: clamp(12px, 1.6vw, 18px);
-  height: clamp(12px, 1.6vw, 18px);
-  border-style: solid;
-  border-color: var(--jl-cyan);
-  pointer-events: none;
-}
-
-.jl-armor-corner--tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
-.jl-armor-corner--tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
-.jl-armor-corner--bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
-.jl-armor-corner--br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
-
-/* Primary Highlighted Brand: "姜来" */
-.jl-brand-main {
+/* Minimalist Chamfered Line Border Container (简约线条边框) */
+.jl-mecha-title {
   position: relative;
-  display: inline-block;
-  font-size: clamp(2.5rem, 6.4vw, 4.9rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: 0.14em;
-  padding: 0 0.06em;
-  transform: skewX(-6deg);
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #dcf4ff 48%,
-    #6cdfff 82%,
-    #b6ecff 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 14px rgba(var(--jl-cyan-rgb), 0.55));
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 24px);
+  padding: clamp(12px, 2vw, 20px) clamp(22px, 3.6vw, 40px);
+  max-width: 100%;
+  background: rgba(5, 14, 24, 0.26);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
-/* Subtle Cyberpunk Chromatic Edge on "姜来" */
-.jl-brand-main::before,
-.jl-brand-main::after {
-  content: attr(data-text);
+.jl-minimal-border {
   position: absolute;
   inset: 0;
-  padding: 0 0.06em;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  z-index: -1;
+  z-index: 1;
 }
 
-.jl-brand-main::before {
-  color: rgba(var(--jl-cyan-rgb), 0.65);
-  transform: translate(-2px, -1px);
-  animation: jl-cyber-glitch-a 5.5s infinite linear alternate-reverse;
+.jl-minimal-border polygon,
+.jl-minimal-border polyline {
+  fill: none;
+  vector-effect: non-scaling-stroke;
 }
 
-.jl-brand-main::after {
-  color: rgba(255, 42, 109, 0.48);
-  transform: translate(2px, 1px);
-  animation: jl-cyber-glitch-b 4.8s infinite linear alternate;
+.jl-border-frame {
+  stroke: rgba(var(--jl-led-rgb), 0.36);
+  stroke-width: 1px;
 }
 
-@keyframes jl-cyber-glitch-a {
-  0%, 88%, 100% { transform: translate(-1.5px, 0); opacity: 0.55; }
-  90% { transform: translate(-4px, -1px); opacity: 0.85; }
-  92% { transform: translate(-1px, 1px); opacity: 0.45; }
-  94% { transform: translate(-3px, 0); opacity: 0.75; }
+.jl-border-corner {
+  stroke: rgba(var(--jl-led-rgb), 0.92);
+  stroke-width: 1.8px;
 }
 
-@keyframes jl-cyber-glitch-b {
-  0%, 91%, 100% { transform: translate(1.5px, 0); opacity: 0.42; }
-  93% { transform: translate(4px, 1px); opacity: 0.78; }
-  95% { transform: translate(1px, -1px); opacity: 0.38; }
-}
-
-/* Mechanical Joint Divider Between "姜来" and "实验室" */
-.jl-mecha-joint {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  height: clamp(26px, 4vw, 44px);
-}
-
-.jl-mecha-joint span {
-  display: block;
-  width: 3px;
-  background: var(--jl-cyan);
-  box-shadow: 0 0 8px rgba(var(--jl-cyan-rgb), 0.8);
-}
-
-.jl-mecha-joint span:first-child {
-  height: 45%;
-  opacity: 0.9;
-}
-
-.jl-mecha-joint span:last-child {
-  height: 22%;
-  opacity: 0.45;
-}
-
-/* Secondary Armor Plate: "实验室" */
-.jl-brand-sub {
+/* --------------------------------------------------------------------------
+   3D Side-Angle Perspective Container: "姜来"
+   -------------------------------------------------------------------------- */
+.jl-mecha-svg-wrap {
   position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(6px, 1vw, 10px) clamp(14px, 2.2vw, 22px);
-  font-size: clamp(1.05rem, 2.3vw, 1.85rem);
-  font-weight: 700;
-  letter-spacing: 0.34em;
-  padding-left: calc(clamp(14px, 2.2vw, 22px) + 0.34em);
-  color: #d7effc;
-  background: rgba(var(--jl-cyan-rgb), 0.09);
-  border: 1px solid rgba(var(--jl-cyan-rgb), 0.42);
-  text-shadow: 0 0 10px rgba(var(--jl-cyan-rgb), 0.42);
-  transform: skewX(-6deg);
-  clip-path: polygon(
-    10px 0,
-    100% 0,
-    calc(100% - 10px) 100%,
-    0 100%
-  );
+  width: clamp(220px, 40vw, 410px);
+  max-width: 84vw;
+  perspective: 720px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.72));
+}
+
+.jl-mecha-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  /* Static 3D side-angle perspective (恒定不变动，突出 3D 侧边厚度) */
+  transform: rotateY(-22deg) rotateX(7deg);
+  transform-origin: 48% 54%;
+}
+
+/* Fallback 3D Typography (if user sets a custom mainText other than "姜来") */
+.jl-brand-main-wrap {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  transform: perspective(700px) rotateY(-18deg) rotateX(5deg);
+}
+
+.jl-brand-sizer,
+.jl-brand-depth,
+.jl-brand-top {
+  display: inline-block;
+  font-size: clamp(2.6rem, 6.4vw, 4.9rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: 0.14em;
   white-space: nowrap;
 }
 
-/* Adaptive Responsive Stacking on Narrow Mobile Screens */
-@media (max-width: 560px) {
+.jl-brand-sizer { visibility: hidden; }
+
+.jl-brand-depth {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  color: #1c3f57;
+  text-shadow:
+    2px -1px 0 #7bc7e3,
+    4px -2px 0 #4585a8,
+    6px -3px 0 #1f4b66,
+    8px -4px 0 #0d2233,
+    0 12px 22px rgba(0, 0, 0, 0.85);
+}
+
+.jl-brand-top {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, #dff8ff 0%, #58c9f0 55%, #1e4d6b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(215, 248, 255, 0.72);
+}
+
+/* Minimal Hairline Divider */
+.jl-mecha-joint {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  width: 1.5px;
+  height: clamp(26px, 4.2vw, 46px);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(var(--jl-led-rgb), 0.85) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(var(--jl-led-rgb), 0.5);
+}
+
+/* Supporting 3D Ice-Cyan Titanium Plaque: "实验室" */
+.jl-brand-sub {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(7px, 1.1vw, 11px) clamp(15px, 2.3vw, 24px);
+  padding-left: calc(clamp(15px, 2.3vw, 24px) + 0.34em);
+  font-size: clamp(1rem, 2.2vw, 1.78rem);
+  font-weight: 800;
+  letter-spacing: 0.34em;
+  color: #e6fbff;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 66, 92, 0.82) 0%,
+    rgba(13, 33, 49, 0.88) 55%,
+    rgba(7, 19, 30, 0.94) 100%
+  );
+  border: 1px solid rgba(var(--jl-led-rgb), 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(225, 250, 255, 0.3),
+    inset 0 -2px 0 rgba(4, 14, 24, 0.88);
+  text-shadow:
+    0 1px 0 #102f45,
+    0 0 12px rgba(var(--jl-led-rgb), 0.55);
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    calc(100% - 8px) 100%,
+    0 100%
+  );
+  transform: perspective(600px) rotateY(-16deg) rotateX(5deg);
+  filter:
+    drop-shadow(1.5px -0.6px 0 #8bd6f0)
+    drop-shadow(3px -1.2px 0 #539ec2)
+    drop-shadow(4.5px -1.8px 0 #2d6a8a)
+    drop-shadow(6px -2.4px 0 #15394f)
+    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
+  white-space: nowrap;
+}
+
+/* Recessed Ice-Cyan LED Bar Inside "实验室" */
+.jl-brand-sub::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 46%;
+  border-radius: 1px;
+  background: linear-gradient(180deg, var(--jl-led-edge), var(--jl-led-core), var(--jl-led-edge));
+  box-shadow: 0 0 9px rgba(var(--jl-led-rgb), 0.92);
+}
+
+/* Responsive Layout for Narrow Mobile Screens */
+@media (max-width: 600px) {
   .jl-mecha-title {
     flex-direction: column;
-    gap: 10px;
-    padding: 16px 22px;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .jl-mecha-svg-wrap {
+    width: clamp(210px, 78vw, 300px);
+  }
+
+  .jl-mecha-svg {
+    transform: rotateY(-16deg) rotateX(6deg);
   }
 
   .jl-mecha-joint {
-    flex-direction: row;
-    width: 68px;
-    height: 3px;
-  }
-
-  .jl-mecha-joint span:first-child {
-    width: 55%;
-    height: 2px;
-  }
-
-  .jl-mecha-joint span:last-child {
-    width: 24%;
-    height: 2px;
-  }
-
-  .jl-brand-main {
-    font-size: clamp(2.35rem, 11vw, 3.2rem);
-    letter-spacing: 0.16em;
+    width: 52px;
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(var(--jl-led-rgb), 0.85) 50%,
+      transparent 100%
+    );
   }
 
   .jl-brand-sub {
-    font-size: clamp(0.95rem, 4.2vw, 1.25rem);
-    letter-spacing: 0.36em;
-    padding-left: calc(14px + 0.36em);
-  }
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  .jl-brand-main::before,
-  .jl-brand-main::after {
-    animation: none !important;
+    font-size: clamp(0.95rem, 4vw, 1.25rem);
+    letter-spacing: 0.34em;
+    padding-left: calc(15px + 0.34em);
+    transform: perspective(500px) rotateY(-12deg) rotateX(4deg);
   }
 }

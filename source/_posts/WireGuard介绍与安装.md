@@ -19,7 +19,7 @@ categories:
 以 **Ubuntu 24.04 LTS Minimal** 系统为例。
 * 记得开放**UDP端口51820**(可改)
 ###   WireGuard安装
-新建 shell 脚本 **wireguard_install.sh**，复制以下内容执行
+新建 shell 脚本 **wireguard_install.sh**，复制以下内容执行。
 ```javascript
 #!/usr/bin/env bash
 set -euo pipefail
@@ -57,7 +57,7 @@ done
     echo "PrivateKey = ${server_private}"
     echo "Address = 10.8.0.1/24"
     echo "ListenPort = ${IPort}"
-    echo "MTU = 1460"
+    echo "MTU = 1380"
     echo "PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ${ens} -j MASQUERADE"
     echo "PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ${ens} -j MASQUERADE"
     for i in $(seq 1 "$NUM"); do
@@ -75,7 +75,7 @@ for i in $(seq 1 "$NUM"); do
 PrivateKey = ${client_priv[$i]}
 Address = 10.8.0.$((i+1))/24
 DNS = 1.1.1.1
-MTU = 1460
+MTU = 1380
 
 [Peer]
 PublicKey = ${server_public}
@@ -90,12 +90,35 @@ systemctl enable wg-quick@wg0
 
 echo "完成。客户端配置：client1.conf ~ client${NUM}.conf"
 ```
-##  WireGuard使用
-查看指定接口
+执行脚本
+```javascript
+bash wireguard_install.sh
+```
+### WireGuard使用
+查看指定接口。
 ```javascript
 wg show wg0
 ```
-客户端可扫码连接或导入client.conf配置
+客户端可扫码连接或导入client.conf配置。
 ```javascript
-qrencode -t ansiutf8 < client.conf
+qrencode -t ansiutf8 < client1.conf
 ```
+### WireGuard报错
+连接服务端发现无法使用，没有流量转发。
+谷歌使用gVNIC 驱动的实例，查看硬件 GRO 特性是否处于开启状态,需要关闭。
+```javascript
+ethtool -k <你的网卡名> | grep rx-gro-hw
+```
+查看内核日志中的 gve 与 WireGuard 相关记录。
+```javascript
+dmesg -T | grep -iE 'gve|gvnic|wireguard|wg0|tun'
+```
+执行后重新启动 WireGuard。
+```javascript
+for NETDEV in $(ls /sys/class/net); do
+  if ethtool -i "$NETDEV" 2>/dev/null | grep -qx 'driver: gve'; then
+    sudo ethtool -K "$NETDEV" rx-gro-hw off
+  fi
+done
+```
+注意此设置重启后失效。
