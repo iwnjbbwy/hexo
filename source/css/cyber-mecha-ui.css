@@ -205,26 +205,11 @@
 .jl-runtime-label {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   font-weight: 700;
   font-size: 11px;
   letter-spacing: 0.18em;
   color: rgba(196, 232, 250, 0.82);
   text-transform: uppercase;
-}
-
-.jl-runtime-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--jl-ui-cyan);
-  box-shadow: 0 0 8px rgba(var(--jl-ui-cyan-rgb), 0.95);
-  animation: jl-runtime-pulse 1.8s ease-in-out infinite;
-}
-
-@keyframes jl-runtime-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.8); }
 }
 
 .jl-runtime-sep {
@@ -276,11 +261,5 @@
 
   .jl-runtime-sep {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .jl-runtime-dot {
-    animation: none !important;
   }
 }

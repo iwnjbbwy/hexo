@@ -64,7 +64,6 @@
       wrapper.className = "jl-footer-runtime";
       wrapper.innerHTML =
         '<span class="jl-runtime-label">' +
-          '<span class="jl-runtime-dot" aria-hidden="true"></span>' +
           escapeHtml(LABEL_TEXT) +
         '</span>' +
         '<span class="jl-runtime-sep" aria-hidden="true"></span>' +
