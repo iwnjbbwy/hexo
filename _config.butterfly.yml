@@ -1079,7 +1079,6 @@ css_prefix: true
 inject:
   head:
     - <link rel="stylesheet" href="/css/linkstart-preloader.css">
-#    - <link rel="stylesheet" href="/css/cyber-mecha-title.css">
     - <link rel="preload" as="image" href="/img/cyber-title.png">
     - <link rel="stylesheet" href="/css/cyber-title.css">
     - <link rel="stylesheet" href="/css/cyber-mecha-ui.css">
@@ -1100,10 +1099,6 @@ inject:
         allowSkip: true,              // 允许点击屏幕或按 ESC 跳过
         accentColor: '#00dcff'        // 单一主色调（默认冷冽冰青色）
       };
-      window.CYBER_TITLE_CONFIG = {
-        mainText: '姜来',             // 突出显示的主文字
-        subText: '实验室'             // 机甲副牌文字
-      };
       window.CYBER_FOOTER_CONFIG = {
         startDate: '2020-04-01T00:00:00+08:00', // 修改为你的博客建站日期时间
         label: '运行时间'
@@ -1115,10 +1110,8 @@ inject:
       })();
       </script>
   bottom:
-    # - <script src="xxxx"></script>
     - <script src="/js/linkstart-preloader.js"></script>
-#    - <script src="/js/cyber-mecha-title.js"></script>
-     - <script defer src="/js/cyber-title.js"></script>
+    - <script defer src="/js/cyber-title.js"></script>
     - <script src="/js/cyber-footer-runtime.js"></script>
 
 # CDN Settings

@@ -6,8 +6,8 @@
    ========================================================================== */
 
 :root {
-  /* 标题主宽（0.8 倍精巧比例，支持桌面端与移动端自适应，原图 1024 x 406） */
-  --jll-title-width: clamp(240px, 61vw, 752px);
+  /* 标题主宽（在原基础上缩小至 0.6 倍，支持桌面端与移动端自适应，原图 1240 x 428） */
+  --jll-title-width: clamp(144px, 36.6vw, 451px);
 
   /* 原图已内置恒定 3D 微侧透视；如需在此基础上叠加微调角度可修改以下变量 */
   --jll-perspective: 1200px;
@@ -67,7 +67,7 @@
 #page-header.full_page #site-subtitle {
   width: 100%;
   text-align: center;
-  margin: -14px auto 0;
+  margin: -8px auto 0;
 }
 
 /* 保留 SEO 与读屏器无障碍文本（确保搜索引擎正常抓取 <h1>姜来实验室</h1>） */
@@ -92,7 +92,7 @@
   margin: 0 auto;
   width: var(--jll-title-width);
   max-width: 96vw;
-  aspect-ratio: 1024 / 406;
+  aspect-ratio: 1240 / 428;
   perspective: var(--jll-perspective);
   overflow: visible;
 }
@@ -107,7 +107,7 @@
   background:
     radial-gradient(ellipse 46% 72% at 24% 52%, rgba(56, 224, 255, 0.26) 0%, transparent 72%),
     radial-gradient(ellipse 42% 58% at 80% 66%, rgba(255, 168, 76, 0.26) 0%, transparent 72%);
-  filter: blur(26px);
+  filter: blur(16px);
   animation: jllAuraBreath 6s ease-in-out infinite;
 }
 
@@ -134,8 +134,8 @@
   -webkit-user-drag: none;
   /* 紧贴透明轮廓的真实立体接触影（不影响图片内部任何像素色彩） */
   filter:
-    drop-shadow(-6px 10px 14px rgba(4, 12, 22, var(--jll-shadow-opacity)))
-    drop-shadow(0 2px 4px rgba(0, 0, 0, calc(var(--jll-shadow-opacity) * 0.65)));
+    drop-shadow(-4px 6px 9px rgba(4, 12, 22, var(--jll-shadow-opacity)))
+    drop-shadow(0 1px 3px rgba(0, 0, 0, calc(var(--jll-shadow-opacity) * 0.65)));
 }
 
 /* 6. 图片未放置时的安全文字回退样式 */
@@ -143,7 +143,7 @@
   display: inline-flex;
   align-items: baseline;
   white-space: nowrap;
-  gap: clamp(10px, 1.2vw, 18px);
+  gap: clamp(6px, 0.72vw, 11px);
   font-family:
     'Alimama ShuHeiTi',
     'YouSheBiaoTiHei',
@@ -157,7 +157,7 @@
 }
 
 .jll-fallback-main {
-  font-size: clamp(3.2rem, 8.2vw, 6.4rem);
+  font-size: clamp(1.9rem, 4.9vw, 3.8rem);
   background: linear-gradient(92deg, #6ee4ff 0%, #c6d6e2 48%, #c2c8ce 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -165,7 +165,7 @@
 }
 
 .jll-fallback-sub {
-  font-size: clamp(1.5rem, 3.8vw, 3rem);
+  font-size: clamp(0.9rem, 2.3vw, 1.8rem);
   background: linear-gradient(92deg, #c6bbb8 0%, #e4bc96 52%, #f4be7c 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -188,13 +188,13 @@
    ========================================================================== */
 @media screen and (max-width: 960px) {
   .jll-title-stage {
-    width: min(var(--jll-title-width), 72vw);
+    width: min(var(--jll-title-width), 43.2vw);
   }
 }
 
 @media screen and (max-width: 768px) {
   .jll-title-stage {
-    width: 76vw;
+    width: 45.6vw;
   }
 
   #page-header.full_page #site-info {
@@ -206,7 +206,7 @@
   }
 
   #page-header.full_page #site-subtitle {
-    margin-top: -6px;
+    margin-top: -4px;
   }
 }
 

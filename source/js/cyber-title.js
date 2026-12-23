@@ -21,8 +21,8 @@
     subText: '实验室',
     // Hexo 线上图片路径（对应 <Hexo根目录>/source/img/cyber-title.png）
     imageUrl: '/img/cyber-title.png',
-    // 标题响应式显示宽度（0.8 倍精巧比例）
-    titleWidth: 'clamp(240px, 61vw, 752px)',
+    // 标题响应式显示宽度（在原基础上缩小至 0.6 倍）
+    titleWidth: 'clamp(144px, 36.6vw, 451px)',
     // 叠加 3D 角度微调（原图本身已是恒定微侧 3D 视角，默认保持 0° 原样直出）
     rotateY: 0,
     rotateX: 0,
@@ -110,8 +110,8 @@
     img.className = 'jll-title-img';
     img.src = resolveImageUrl(config.imageUrl);
     img.alt = config.titleText;
-    img.width = 1024;
-    img.height = 406;
+    img.width = 1240;
+    img.height = 428;
     img.loading = 'eager';
     img.decoding = 'sync';
     img.draggable = false;
