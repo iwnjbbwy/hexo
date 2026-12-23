@@ -1113,6 +1113,7 @@ inject:
     - <script src="/js/linkstart-preloader.js"></script>
     - <script defer src="/js/cyber-title.js"></script>
     - <script src="/js/cyber-footer-runtime.js"></script>
+    - <script defer src="/js/tag-sphere.js"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
